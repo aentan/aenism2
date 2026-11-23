@@ -21,18 +21,18 @@ The brain is a handful of files in Git. Part 2 showed the folder every workspace
 
 ```text
 design-next-planning/
-├─ .claude/
-│  ├─ agents/          the agents' prompts
-│  ├─ hooks/           what can never happen
-│  ├─ rules/           how we write
-│  └─ skills/          how we do recurring jobs
-├─ decisions/          what we decided, one file each
-├─ docs/               how it all works
-├─ memory/
-│  └─ learnings.md     what we learned, one line each
-├─ CLAUDE.md           how we work
-├─ CONTEXT.md          where Claude starts reading
-└─ open-questions.md   what's still open
+├─ .claude/           the team's Claude kit
+│  ├─ agents/         the agents' prompts
+│  ├─ hooks/          what can never happen
+│  ├─ rules/          how we write
+│  └─ skills/         how we do recurring jobs
+├─ decisions/         what we decided, one file each
+├─ docs/              how it all works
+├─ memory/            the team's memory
+│  └─ learnings.md    what we learned, one line each
+├─ CLAUDE.md          how we work
+├─ CONTEXT.md         where Claude starts reading
+└─ open-questions.md  what's still open
 ```
 
 Whoever's Claude opens it reads the same files first. It learns how we work, what we've decided and what we've learned, and it picks up skills for the recurring jobs: proposing a change, recording a decision, triaging feedback from the design board. It won't reopen a settled decision; it proposes a replacement instead. Because these files live in Git next to the work, they change the way everything else does, by pull request, and once a change merges, every teammate's Claude picks it up at their next sync. We don't train people on a convention any more. We merge it.
