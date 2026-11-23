@@ -122,4 +122,4 @@ The last one is the hardest. Designers are used to the "why" being obvious to ev
 
 Don't give your designers a better design tool. Give them one place where the work lives, and put code in the middle of it.
 
-*Part 3: one shared brain.*
+*[Part 3: one shared brain.](/one-shared-brain/)*

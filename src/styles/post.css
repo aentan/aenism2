@@ -208,9 +208,11 @@ body.single pre {
 }
 
 /* The browser's own `monospace` otherwise wins on <code>: avenue-mono is
-   already a monospace, so code is set in it like everything else. */
+   already a monospace, so code is set in it like everything else. It has no
+   box-drawing glyphs, though, so a tree's │ ├ └ fall back — to a monospace,
+   not the system sans, or the columns after them drift. */
 body.single code {
-  font-family: var(--font-base);
+  font-family: "avenue-mono", ui-monospace, Menlo, Consolas, monospace;
 }
 
 body.single pre code {
