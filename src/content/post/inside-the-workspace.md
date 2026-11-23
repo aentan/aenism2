@@ -21,7 +21,7 @@ Six places. Six versions of the truth. And someone whose actual job is keeping t
 
 That's not a tooling problem. It's a structure problem. As long as the work is split across artefacts, it drifts.
 
-{{%figure src="https://media.aenism.com/workspace-one-place.png" alt="Before: a design file, PRD, specs, tickets, Slack threads and a moodboard, scattered. Now: one workspace holding the brief, inspiration, provenance, flows, copy and handoff around the prototype, which is the code and the source of truth."%}}
+{{%figure src="https://media.aenism.com/workspace-one-place-pixel2.png" alt="Before: a design file, PRD, specs, tickets, Slack threads and a moodboard, scattered. Now: one workspace holding the brief, inspiration, provenance, flows, copy and handoff around the prototype, which is the code and the source of truth."%}}
 
 So we put it all in one place, and made code the thing in the middle.
 
@@ -43,7 +43,7 @@ Every workspace runs the same app. Six tabs.
 
 **Prototype.** Not a mockup. The real UI, in code, built from the design system. It updates live while Claude works.
 
-{{%figure src="https://media.aenism.com/workspace-prototype.png" alt="The Prototype tab: a creator's link-in-bio page running as real code, with the Debug drawer open beside it. It switches state and variant, slows the network, forces errors and goes offline."%}}
+{{%figure src="https://media.aenism.com/workspace-prototype-dark.png" alt="The Prototype tab: a creator's link-in-bio page running as real code, with the Debug drawer open beside it. It switches state and variant, slows the network, forces errors and goes offline."%}}
 
 The Debug drawer is where it gets interesting. Switch the state. Slow the network to three seconds. Fail a request. Go offline. Designers used to skip the unhappy paths because nobody could see them. Now they're two clicks away, so they get designed.
 
@@ -51,7 +51,7 @@ The Debug drawer is where it gets interesting. Switch the state. Slow the networ
 
 **Provenance.** Every choice, inspiration and decision, in the designer's own words, linked to the screens it shaped.
 
-{{%figure src="https://media.aenism.com/workspace-provenance.png" alt="The Provenance tab: a timeline of design choices and inspiration. The selected choice, a bottom tab bar for the creator, is linked to the three screens it informs."%}}
+{{%figure src="https://media.aenism.com/workspace-provenance-dark.png" alt="The Provenance tab: a timeline of design choices and inspiration. The selected choice, a bottom tab bar for the creator, is linked to the three screens it informs."%}}
 
 This is the tab I'm proudest of. "Why does it look like this?" used to live in someone's head, and left when they did. Now it sits beside the screen, for every reviewer and every engineer who comes later.
 
@@ -59,7 +59,7 @@ This is the tab I'm proudest of. "Why does it look like this?" used to live in s
 
 **Handoff.** A spec, screen by screen, generated from the code and the flows.
 
-{{%figure src="https://media.aenism.com/workspace-handoff.png" alt="The Handoff tab: a spec generated from code and flows, with screen statuses, requirements and the results of each blocking check."%}}
+{{%figure src="https://media.aenism.com/workspace-handoff-dark.png" alt="The Handoff tab: a spec generated from code and flows, with screen statuses, requirements and the results of each blocking check."%}}
 
 The page says it best: nothing is hand-written, so it can't drift. A handoff used to be a document someone wrote at the end. Here it's a view of what's already true.
 

@@ -23,7 +23,7 @@ That's real. It's also not enough. Hours saved per person don't add up to the pe
 
 Notion's [AI Transformation Model](https://notion.notion.site/official-the-ai-transformation-model), built with Ben Levick at Ramp and Geoffrey Litt, names this well. It has four levels: AI as a thought partner, as an assistant, as a teammate, and finally as the system. Level 2 is measured in hours saved per employee. Level 3 is measured in team capacity: agents take over recurring work, and operations scale "without proportional headcount".
 
-{{%figure src="https://media.aenism.com/no-plan-b-staircase.png" alt="Notion's four levels of AI transformation as a staircase: thought partner, assistant, teammate, the system. Most design teams stop at Level 2. Infinni is at about 3.5."%}}
+<figure><img src="https://media.aenism.com/notion-ai-transformation-model.png" alt="Notion's AI Transformation Model: value rising with automation across four levels. AI as a thought partner, as an assistant, as teammates, and as the system." loading="lazy" decoding="async"><figcaption>The AI Transformation Model. Image: <a href="https://notion.notion.site/official-the-ai-transformation-model">Notion</a>.</figcaption></figure>
 
 That line was my brief. A smaller team doesn't need faster designers. It needs work done that nobody on the team has to do.
 
@@ -37,7 +37,7 @@ Our industry spent decades building bridges across that gap. Design tokens. Comp
 
 Design tools were never the work. They were the best proxy we had for what designers meant.
 
-{{%figure src="https://media.aenism.com/no-plan-b-translation.png" alt="Before: intention passes through rectangles, redlines and specs, and tickets before it becomes code, fading at each step, over weeks. Now: intention becomes working code directly, in hours."%}}
+{{%figure src="https://media.aenism.com/no-plan-b-translation-pixel2.png" alt="Before: intention passes through rectangles, redlines and specs, and tickets before it becomes code, fading at each step, over weeks. Now: intention becomes working code directly, in hours."%}}
 
 ## Purity
 
@@ -45,7 +45,7 @@ AI has closed the gap.
 
 At Infinni, a designer states what they want: in words, a sketch, a screenshot, a reference from another app. Claude builds it as working code from our real design system. No file in between. No spec. No ticket. One step where there used to be five.
 
-{{%figure src="https://media.aenism.com/no-plan-b-workspace.png" alt="A design workspace at Infinni: a link-in-bio page's screens as a flow, each one working code with a status. The side panel shows the selected screen's history and the designer's own words it was built from." title="A sneak peek of a workspace. Every screen in the flow is working code. Each one carries its status, its history, and the words it was built from."%}}
+{{%figure src="https://media.aenism.com/no-plan-b-workspace-dark.png" alt="A design workspace at Infinni: a link-in-bio page's screens as a flow, each one working code with a status. The side panel shows the selected screen's history and the designer's own words it was built from." title="A sneak peek of a workspace. Every screen in the flow is working code. Each one carries its status, its history, and the words it was built from."%}}
 
 Never before have a designer's intentions been captured with this much purity.
 
@@ -59,7 +59,7 @@ It's the first objection, every time. It's the wrong frame.
 
 Designers don't write the code. And bad code doesn't get through.
 
-{{%figure src="https://media.aenism.com/no-plan-b-funnel.png" alt="A funnel: anything Claude could write, narrowed to only the design system's components, then to what passes every automated check, then to what a human approves, then shipped by engineers. Every slip becomes a new check."%}}
+{{%figure src="https://media.aenism.com/no-plan-b-funnel-pixel2.png" alt="A funnel: anything Claude could write, narrowed to only the design system's components, then to what passes every automated check, then to what a human approves, then shipped by engineers. Every slip becomes a new check."%}}
 
 1. **Limit what can be written.** Claude builds only from the design system's components and tokens, the standard way. No forked components, no workarounds. Most bad code never gets the chance to exist.
 2. **Block what's wrong, without opinions.** Deterministic checks run on every change, on the designer's laptop and again in CI. They pass or they fail. AI review comments; it never decides. We test the checks too: each one is broken on purpose to prove it fails.
