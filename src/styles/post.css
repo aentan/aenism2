@@ -204,8 +204,25 @@ body.single pre {
   padding: 10px 15px;
   border-radius: 5px;
   overflow-x: auto;
-  font-size: 1.4rem;
-  line-height: 1.429;
+  font: var(--t-body-2) var(--font-base);
+}
+
+/* The browser's own `monospace` otherwise wins on <code>: avenue-mono is
+   already a monospace, so code is set in it like everything else. */
+body.single code {
+  font-family: var(--font-base);
+}
+
+body.single pre code {
+  font-size: inherit;
+}
+
+/* Plain-text blocks are diagrams (a folder tree): wrapping breaks them, so
+   they scroll sideways on a phone instead. Shiki writes `white-space:
+   pre-wrap` inline (shikiConfig.wrap), hence !important. */
+body.single pre[data-language="text"] {
+  white-space: pre !important;
+  overflow-wrap: normal !important;
 }
 
 body.single :not(pre) > code {
