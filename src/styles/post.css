@@ -215,6 +215,17 @@ body.single :not(pre) > code {
   font-size: 0.9em;
 }
 
+/*
+ * Words said to Claude — the prompt itself, not a quotation of someone.
+ * Written as <q class="prompt"> so the browser supplies the quote marks.
+ * ArgentPixelCF only ships an italic, so ask for italic and nothing is
+ * synthesised.
+ */
+body.single q.prompt {
+  font-family: var(--font-design);
+  font-style: italic;
+}
+
 /* ── back link ─────────────────────────────────────────────────────────── */
 
 .back {

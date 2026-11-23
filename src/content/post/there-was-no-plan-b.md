@@ -99,4 +99,4 @@ What keeps us from a 4 is simple. The core workflow, brief to handoff, isn't run
 
 If AI only makes your design files faster, you've automated the proxy. Go after the gap.
 
-*Part 2: inside the workspace.*
+*[Part 2: inside the workspace.](/inside-the-workspace/)*
