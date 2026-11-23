@@ -29,7 +29,7 @@ The hexagons and circles led me to the final concept. I decided the number 6 is 
 
 The counter of the 6 is also placed in the same continuum as the ascender in a configuration similar to the <em>Large Hadron Collider</em> which accelerates protons from the smaller circle into the large circle.
 
-{{%figure src="https://upload.wikimedia.org/wikipedia/commons/0/06/Location_Large_Hadron_Collider.PNG"%}}
+{{%figure src="https://media.aenism.com/lhc-location-map.png" alt="Map of the Large Hadron Collider ring near Geneva" title="Map © OpenStreetMap contributors, CC BY-SA 2.0, via Wikimedia Commons."%}}
 
 Being six-sided, the hexagon is the perfect polygon to communicate the concept of <em>six degrees of separation</em>. The hexagon is also one of the most efficient shapes in nature. Bees instinctinctively construct their hives as three-dimensional hexagons because they make for robust stuctures that cost the least wax. Since 6degrees is very much about maintaining a clean and efficient contact list, having a hexagonal frame makes sense.
 
