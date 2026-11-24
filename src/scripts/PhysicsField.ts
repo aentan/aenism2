@@ -65,8 +65,6 @@ export class PhysicsField {
   private height = 0;
 
   private hovered: HTMLElement | null = null;
-  /** Simulation timestamp of each card's last glitch, for the cooldown. */
-  private readonly lastHit = new Map<HTMLElement, number>();
   private pressedAt: { x: number; y: number; t: number } | null = null;
   private wasDrag = false;
   private navigating = false;
@@ -98,7 +96,6 @@ export class PhysicsField {
     this.buildMouse();
 
     Events.on(this.engine, "beforeUpdate", this.kickDisturbers);
-    Events.on(this.engine, "collisionStart", this.onCollision);
     Events.on(this.engine, "afterUpdate", this.paint);
 
     // Paint once before the first step so nothing is ever shown at 0,0.
@@ -119,7 +116,6 @@ export class PhysicsField {
 
     Runner.stop(this.runner);
     Events.off(this.engine, "beforeUpdate", this.kickDisturbers);
-    Events.off(this.engine, "collisionStart", this.onCollision);
     Events.off(this.engine, "afterUpdate", this.paint);
 
     this.teardownRender();
@@ -139,9 +135,7 @@ export class PhysicsField {
     Engine.clear(this.engine);
 
     this.root.classList.remove("is-live");
-    this.lastHit.clear();
     for (const el of this.elementOf.values()) {
-      el.classList.remove("is-hit");
       el.style.translate = "";
       el.style.rotate = "";
     }
@@ -220,53 +214,6 @@ export class PhysicsField {
    */
   private readonly kickDisturbers = (): void => {
     kick(this.disturbers);
-  };
-
-  /**
-   * Flash a card that just took a real knock.
-   *
-   * Reviving the author's abandoned `.collided` idea — see FIELD.collision for
-   * why it needed a threshold and a cooldown to be usable.
-   */
-  private readonly onCollision = (event: { pairs: { bodyA: MatterBody; bodyB: MatterBody }[] }): void => {
-    const { minImpactSpeed, cooldownMs, flashMs } = FIELD.collision;
-    const now = this.engine.timing.timestamp;
-
-    for (const { bodyA, bodyB } of event.pairs) {
-      const impact = Math.hypot(
-        bodyA.velocity.x - bodyB.velocity.x,
-        bodyA.velocity.y - bodyB.velocity.y,
-      );
-      if (impact < minImpactSpeed) continue;
-
-      for (const body of [bodyA, bodyB]) {
-        const el = this.elementOf.get(body);
-        if (!el) continue;
-        if (now - (this.lastHit.get(el) ?? -Infinity) < cooldownMs) continue;
-        this.lastHit.set(el, now);
-
-        // Lateral chromatic aberration is radial: the fringe points away from
-        // the optical centre, and separates further the further out you are.
-        // Hand the card its own vector and let the keyframe follow it.
-        const dx = (body.position.x - this.width / 2) / (this.width / 2);
-        const dy = (body.position.y - this.height / 2) / (this.height / 2);
-        const distance = Math.min(1, Math.hypot(dx, dy));
-        const unit = distance || 0.0001;
-
-        // Separation grows toward the edge of the frame, as it does through a
-        // real lens. Not all the way to zero at the centre though — a card hit
-        // dead-centre should still register, just barely.
-        const magnitude = 0.35 + 0.65 * distance;
-        el.style.setProperty("--ca-x", ((dx / unit) * magnitude).toFixed(3));
-        el.style.setProperty("--ca-y", ((dy / unit) * magnitude).toFixed(3));
-
-        // Restart the animation even if one is already mid-flight.
-        el.classList.remove("is-hit");
-        void el.offsetWidth;
-        el.classList.add("is-hit");
-        window.setTimeout(() => el.classList.remove("is-hit"), flashMs);
-      }
-    }
   };
 
   private readonly paint = (): void => {

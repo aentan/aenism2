@@ -12,6 +12,7 @@ npm run check                # astro check — types across .astro and .ts
 npm test                     # the interaction contract — physics, no DOM
 npm run test:gestures        # tap/drag/click/hover in a real Chrome (needs preview running)
 npm run audit                # Lighthouse across every template; fails under 100
+npm run audit -- --live      # same, against https://aenism.com (--view writes HTML reports)
 npm run image -- <file…>     # upload to R2, record size, print the shortcode
 npm run images:measure       # re-record sizes for images added by hand
 npm run post -- "Title"      # scaffold a post (starts as a draft)
@@ -118,16 +119,10 @@ The eye's timing is part of this: 800ms stepped open → wireframe on → 3000ms
 hold → 1200ms close → wireframe off. The wireframe is visible exactly as long as
 the eye is open.
 
-The collision glitch is the one behaviour that is *new* rather than ported.
-The 2017 SCSS described it — `.collided` driving a `glitch` keyframe through an
-SVG `feColorMatrix` that split the red and blue channels — but left it
-commented out, and for good reason: it fired on every `collisionStart` pair, so
-in a field with three undamped disturbers every card would flicker constantly.
-`FIELD.collision` adds the threshold and per-card cooldown that make it read as
-impact instead of noise (measured: ~1.9 glitches/sec across nine cards, so each
-card flashes about every five seconds), and the effect is two offset
-box-shadows rather than an SVG filter, which would repaint the whole card
-through a filter graph.
+There is no impact effect. A chromatic-aberration glitch on collision shipped
+for a while and was removed; it, its reworked spectral version and a vellum
+card material are kept on the `wip/vellum-and-aberration` branch, with the
+measurements and pitfalls written up in that branch's CLAUDE.md.
 
 One addition the 2017 version lacked: `contain()` in `world.ts`, called at the
 top of `PhysicsField.paint()`. Drag is rigid at `stiffness: 1`, so a hard enough
@@ -165,21 +160,31 @@ Four pieces hold it there:
   This is a hard dependency: if transformations are disabled, or a host falls
   off the source-origin allowlist, every image 404s and the build cannot tell.
   `_scripts/deploy.sh` fetches one transformed URL **per source origin** as a
-  preflight and refuses to ship on anything but a 200. The site pulls from four
-  origins — `s3.amazonaws.com`, `media.aenism.com`, `i.ytimg.com`,
-  `farm4.staticflickr.com`, `upload.wikimedia.org` — and the allowlist is
-  per-origin, so all five must be listed. Note that `media.aenism.com` is a
-  subdomain of the site's own zone and *still* needs listing: defining an
-  explicit allowlist replaces the default same-zone permission. Cloudflare
-  reports this as `ERROR 9401: Transformation origin is not in allowed origins
-  list`.
+  preflight and refuses to ship on anything but a 200. The site pulls from three
+  origins — `s3.amazonaws.com`, `media.aenism.com`, `i.ytimg.com` — and the
+  allowlist is per-origin, so all three must be listed. Note that `media.aenism.com` is a subdomain of the site's own zone
+  and *still* needs listing: defining an explicit allowlist replaces the
+  default same-zone permission. Cloudflare reports this as `ERROR 9401:
+  Transformation origin is not in allowed origins list`.
 
-New images go to the R2 bucket `aenism-media`, served at `media.aenism.com`.
-The 83 originals from the Hugo era stay on S3 and are not worth moving. R2
-custom domains do not pick up the zone's cache rules, so originals show
-`cf-cache-status: DYNAMIC` — that is fine, since only the transformation
-pipeline ever fetches them and the variants it produces are served from
-`aenism.com`, where the rules do apply.
+  Not every preflight failure is the allowlist. `ERROR 9408` (the origin
+  returned 4xx, e.g. 429 rate limiting) and `ERROR 9505` (origin unreachable)
+  mean the image's own host is failing Cloudflare's fetch. Flickr (429) and
+  Wikimedia (9505) were dropped as hosts for exactly this, and their images
+  moved to R2 — the Commons one keeps its CC BY-SA credit as a caption. Put
+  third-party images on R2 rather than hotlinking them.
+
+  New images go to the R2 bucket `aenism-media`, served at `media.aenism.com`.
+  The 83 originals from the Hugo era stay on S3 and are not worth moving. R2
+  custom domains do not pick up the zone's cache rules, so originals show
+  `cf-cache-status: DYNAMIC` — that is fine, since only the transformation
+  pipeline ever fetches them and the variants it produces are served from
+  `aenism.com`, where the rules do apply.
+
+  `npm run image` needs `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` in
+  `~/.zshenv`, not `~/.zshrc` — zsh skips `.zshrc` for non-interactive shells,
+  so tooling cannot see keys put there. Uploads are immutable: replacing an
+  image at an existing name needs `--force`, which also purges the edge.
 - **Embeds are facades.** `remark-embed-facades.mjs` replaces every YouTube,
   Vimeo and TED iframe with a button; `src/scripts/embeds.ts` swaps in the real
   player on click. An eager YouTube embed pulls ~473 KB of player JS, a Google
@@ -194,11 +199,14 @@ element. `remark-image-dimensions.mjs` handles those; `rehype-image-dimensions.m
 handles markdown's own `![alt](url)`. Both share `image-sizes.mjs`. The same
 constraint is why the facade pass also works on `html` nodes.
 
-`npm run audit` targets 100 everywhere except image-led posts, which are capped
-at 99 with the reason written next to the number: Lighthouse's simulated slow 4G
-burns ~1.8s on TTFB alone, and a perfect LCP score wants the hero painted inside
-~1.2s. That is a floor, not a defect — and a guard that can never go green gets
-ignored.
+Every route holds 100 on all four categories, live. A local `npm run audit`
+allows image-led posts 99 on Performance (`ALLOWANCE` in `scripts/audit.mjs`),
+because locally the page comes from localhost but its images come over the real
+network from Cloudflare's edge, and that hybrid costs about a point.
+`npm run audit -- --live` measures the real thing and has no allowance. Two past
+drops are written up in that file — syntax downgrades from the build target, and
+pagination pills buried under cards failing accessibility one run in four — so
+leave the bar where it is.
 
 ## Writing
 
@@ -295,7 +303,12 @@ build step for it and no source to regenerate from.
 
 ## Branches
 
-`rewrite/astro` holds this rebuild. `master` is still the Hugo site.
-`wip/gulp-rev-migration` preserves abandoned work on the old build system —
+`master` is this Astro site; `rewrite/astro`, where the rebuild was done, is
+fully merged into it. `gh-pages` is the deploy output — `deploy.sh` writes it
+through a temporary worktree, so never commit to it by hand. `origin/v3` keeps
+the Hugo site. `wip/gulp-rev-migration` preserves abandoned work on the old
+build system —
 which cannot run at all on Node 22, since `gulp-cli` 3 `require()`s an ESM
 gulpfile whose dependencies use top-level await.
+`wip/vellum-and-aberration` holds the unshipped card material and impact
+effect described above.
