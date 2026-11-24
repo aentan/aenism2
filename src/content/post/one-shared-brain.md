@@ -73,4 +73,4 @@ The real cost is writing things down. Designers are used to knowledge travelling
 
 The tools your team uses will keep changing, and so will the models. What compounds is what they all know. Don't give everyone the same AI. Give every AI the same brain, and change it by pull request.
 
-*Part 4: the crew.*
+*[Part 4: the crew.](/the-crew/)*
