@@ -42,6 +42,20 @@ caches the plugin module, so edits appear to do nothing:
 rm -rf .astro node_modules/.vite && npm run build
 ```
 
+### Astro 7 settings that look optional and aren't
+
+- **`markdown.processor: unified({...})`.** Astro 7's default Markdown
+  processor doesn't run remark/rehype plugins, so without this the
+  shortcodes, facades and image dimensions silently stop applying.
+- **`compressHTML: true`.** The new `"jsx"` default drops the space before an
+  inline element that starts a new line in a template.
+- **`astro preview` backgrounds itself when it detects an AI agent.** The
+  command exits at once and the server keeps running; stop it with
+  `npx astro preview stop`. `scripts/audit.mjs` passes `--ignore-lock`, which
+  keeps it in the foreground.
+- **Astro 7.4.2 and later need Node 22.23.4.** The repo is on 7.4.1 until the
+  machine's Node is upgraded.
+
 ## Architecture
 
 ### The homepage is a physics field, and the DOM is the renderer
