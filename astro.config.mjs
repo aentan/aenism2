@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
+import { unified } from "@astrojs/markdown-remark";
 import cdnImages from "./src/integrations/cdn-images.mjs";
 import remarkShortcodes from "./src/plugins/remark-shortcodes.mjs";
 import remarkEmbedFacades from "./src/plugins/remark-embed-facades.mjs";
@@ -12,6 +13,11 @@ export default defineConfig({
 
   // Hugo served every page as /slug/ — keep it, or every inbound link dies.
   trailingSlash: "always",
+
+  // Astro 7 defaults to "jsx", which drops the space before an inline link
+  // that starts a new line in a template ("byEmail" on /contact/). `true` is
+  // Astro 5's lossless compression: same bytes saved, same rendering.
+  compressHTML: true,
 
   build: {
     format: "directory",
@@ -41,8 +47,14 @@ export default defineConfig({
   markdown: {
     // Posts still contain raw HTML from the Hugo days (goldmark ran with
     // unsafe: true). Keep allowing it rather than rewriting fifteen articles.
-    remarkPlugins: [remarkShortcodes, remarkEmbedFacades, remarkImageDimensions],
-    rehypePlugins: [rehypeImageDimensions],
+    //
+    // Astro 7 defaults to a different Markdown processor; the shortcode,
+    // facade and image-dimension plugins are remark/rehype plugins, so the
+    // unified processor is named here explicitly.
+    processor: unified({
+      remarkPlugins: [remarkShortcodes, remarkEmbedFacades, remarkImageDimensions],
+      rehypePlugins: [rehypeImageDimensions],
+    }),
     shikiConfig: { theme: "github-light", wrap: true },
   },
 });

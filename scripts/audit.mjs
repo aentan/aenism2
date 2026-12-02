@@ -105,9 +105,12 @@ async function main() {
     await build();
   }
 
+  // --ignore-lock keeps the server in the foreground. Astro 7 backgrounds
+  // `astro preview` on its own when it detects an AI agent in the shell, and
+  // a backgrounded server exits at once — which reads here as a crash.
   const server = live
     ? null
-    : spawn("npx", ["astro", "preview", "--port", String(PREFERRED_PORT)], {
+    : spawn("npx", ["astro", "preview", "--port", String(PREFERRED_PORT), "--ignore-lock"], {
         stdio: ["ignore", "pipe", "pipe"],
       });
   const chrome = await chromeLauncher.launch({

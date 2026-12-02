@@ -3,7 +3,7 @@
   "version": "4.0.0",
   "private": true,
   "type": "module",
-  "description": "aenism.com \u2014 a physics field of posts",
+  "description": "aenism.com — a physics field of posts",
   "author": "Aen Tan <hello@aentan.com>",
   "license": "CC-BY-SA-4.0",
   "engines": {
@@ -24,7 +24,8 @@
     "image": "node scripts/add-image.mjs"
   },
   "dependencies": {
-    "astro": "^5.14.1",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "astro": "^7.4.1",
     "matter-js": "^0.20.0"
   },
   "devDependencies": {
