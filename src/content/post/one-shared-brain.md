@@ -1,7 +1,7 @@
 ---
 title: "One shared brain"
 description: "Everyone brings their own Claude. What they share is the brain. Part 3 of taking a design org AI-first."
-date: 2026-11-23
+date: 2026-11-23T22:35:28+08:00
 topic: work
 client: "Infinni"
 tags: ["ai", "design leadership", "design systems"]

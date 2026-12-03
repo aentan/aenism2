@@ -1,7 +1,7 @@
 ---
 title: "Inside the workspace"
 description: "One folder per feature, with code in the middle. Part 2 of taking a design org AI-first."
-date: 2026-11-23
+date: 2026-11-23T20:04:17+08:00
 topic: work
 client: "Infinni"
 tags: ["ai", "design leadership", "design systems"]

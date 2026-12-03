@@ -1,7 +1,7 @@
 ---
 title: "There was no plan B"
 description: "My team got smaller. The roadmap didn't. Part 1 of taking a design org AI-first."
-date: 2026-11-23
+date: 2026-11-23T16:22:43+08:00
 topic: work
 client: "Infinni"
 tags: ["ai", "design leadership", "design systems"]

@@ -1,7 +1,7 @@
 ---
 title: "Quietly broken"
 description: "This site had stopped building and nobody noticed. Rebuilding it with an AI agent."
-date: 2026-09-15
+date: 2026-09-15T19:12:19+08:00
 topic: tech
 tags: ["astro", "performance", "ai"]
 ---

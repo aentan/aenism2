@@ -1,7 +1,7 @@
 ---
 title: "The rent I didn't pay"
 description: "Two small tools I built instead of subscribing — a scheduler and a calendar sync — and what broke along the way."
-date: 2026-09-15
+date: 2026-09-15T19:57:35+08:00
 topic: work
 client: "Self"
 tags: ["side projects", "calendars", "ai", "google api"]
