@@ -55,4 +55,4 @@ The other cost is fragility. The crew runs on one Claude sign-in and one Mac min
 
 Don't add AI features. Hire a crew. Give each agent one job, a name people can say and someone it answers to. Let it offer and never decide, let a script check what it says, and give it nothing its job doesn't need. That's the difference between a chatbot your team tries once and a teammate they rely on.
 
-*Part 5: bringing designers along.*
+*[Part 5: quality without more reviewers.](/quality-without-more-reviewers/)*
